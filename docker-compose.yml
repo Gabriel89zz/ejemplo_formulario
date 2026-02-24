@@ -1,0 +1,26 @@
+services:
+  # Procesador PHP
+  app:
+    image: php:8.2-fpm
+    volumes:
+      - ./www:/var/www/html
+      - ./uploads:/var/www/html/uploads
+    networks:
+      - formulario-net
+
+  # Servidor Web
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./www:/var/www/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - formulario-net
+
+networks:
+  formulario-net:
+    driver: bridge
